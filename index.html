@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Full-Stack Web Agency & Client Portal — CraftGrid Web Studio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="site-header"></div>
+
+  <main>
+
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="pill-badge"><span class="dot"></span> Full-Stack Web Engineering · GST-Compliant Client Portal</div>
+          <h1>Websites Engineered for Growth. Tracked Live From Day One.</h1>
+          <p class="hero-sub">
+            CraftGrid Web Studio builds fast corporate sites, UPI-ready e-commerce stores, and custom web apps—backed by a dedicated multi-page portal where clients submit inputs, verify milestones, and download GST tax receipts.
+          </p>
+          <div class="hero-cta">
+            <a href="register.html" class="btn btn-primary btn-lg">Register &amp; Start Project</a>
+            <a href="login.html" class="btn btn-outline-light btn-lg">Client / Admin Login</a>
+            <a href="pricing.html" class="btn btn-outline-light btn-lg">GST Quote Calculator</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item"><strong>160+</strong><span>Projects Shipped</span></div>
+            <div class="stat-item"><strong>98.4%</strong><span>On-Time Delivery</span></div>
+            <div class="stat-item"><strong>SAC 998314</strong><span>18% GST Invoicing</span></div>
+            <div class="stat-item"><strong>5-Stage</strong><span>Live Tracking</span></div>
+          </div>
+        </div>
+
+        <div class="hero-preview-card">
+          <div class="preview-header">
+            <div class="window-dots"><span></span><span></span><span></span></div>
+            <span class="preview-title">Live Client Portal Preview</span>
+            <span class="status-pill status-success">Active Build</span>
+          </div>
+          <div class="preview-body">
+            <div class="preview-project-row">
+              <div>
+                <div class="preview-label">ACTIVE PROJECT · PRJ-1001</div>
+                <div class="preview-project-name">VermaTech B2B Quotation Portal</div>
+              </div>
+              <div class="preview-percent">72%</div>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:72%;"></div></div>
+            <div class="preview-stages">
+              <span class="mini-stage done">Discovery</span>
+              <span class="mini-stage done">UI/UX</span>
+              <span class="mini-stage current">Dev</span>
+              <span class="mini-stage">QA</span>
+              <span class="mini-stage">Launch</span>
+            </div>
+            <div class="preview-meta-grid">
+              <div class="preview-meta-box">
+                <span>Contract (Incl. 18% GST)</span>
+                <strong>₹76,700 (Paid ₹38,350)</strong>
+              </div>
+              <div class="preview-meta-box">
+                <span>Next Invoice · CG/2026-27/002</span>
+                <strong>₹38,350 · Ready via UPI</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">How Our Multi-Page Portal Works</span>
+          <h2>End-to-End Transparency Across Every Milestone</h2>
+          <p>Separate public pages, secure role-guarded authentication, and reconciled project financials.</p>
+        </div>
+        <div class="cards-grid-4">
+          <article class="service-card">
+            <div class="icon-box indigo"><strong>01</strong></div>
+            <h3>Register &amp; Brief</h3>
+            <p>Create your verified client account with optional GSTIN and submit detailed website requirements.</p>
+          </article>
+          <article class="service-card">
+            <div class="icon-box emerald"><strong>02</strong></div>
+            <h3>Live 5-Stage Tracker</h3>
+            <p>Watch your project move from Discovery to Launch with percentage updates and staging preview links.</p>
+          </article>
+          <article class="service-card">
+            <div class="icon-box amber"><strong>03</strong></div>
+            <h3>Direct Dev Inputs</h3>
+            <p>Send revisions, asset links, and feedback in a timestamped conversation thread synced to Admin.</p>
+          </article>
+          <article class="service-card">
+            <div class="icon-box sky"><strong>04</strong></div>
+            <h3>Exact GST Billing</h3>
+            <p>Settle milestones via UPI or Card with accurate CGST 9% + SGST 9% tax invoices and printable receipts.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Explore CraftGrid</span>
+          <h2>Everything Organized Into Dedicated Pages</h2>
+        </div>
+        <div class="cards-grid-3">
+          <div class="card">
+            <h3>Services &amp; SLA Matrix</h3>
+            <p class="muted">Compare tech stacks, turnaround timelines, security hardening, and post-launch support SLAs.</p>
+            <a href="services.html" class="btn btn-outline btn-sm">Explore Services →</a>
+          </div>
+          <div class="card">
+            <h3>Verified Case Studies</h3>
+            <p class="muted">Filter recent corporate, D2C e-commerce, and enterprise portal launches with real metrics.</p>
+            <a href="portfolio.html" class="btn btn-outline btn-sm">View Portfolio →</a>
+          </div>
+          <div class="card">
+            <h3>Pricing &amp; GST Estimator</h3>
+            <p class="muted">Calculate exact project cost including add-ons, 18% GST split, and 50% kickoff deposit.</p>
+            <a href="pricing.html" class="btn btn-primary btn-sm">Calculate Quote →</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <div id="site-footer"></div>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  
+  <script>document.addEventListener("DOMContentLoaded", function () { CraftAuth.renderPublicShell("home"); });</script>
+</body>
+</html>

@@ -1,25 +1,38 @@
-# CraftGrid Web Studio — Website & Client/Admin Portal
+# CraftGrid Web Studio — Multi-Page Website with Authentication & Financial Accuracy (v5)
 
-A complete, ready-to-run web application for a website development company featuring a public landing page, client registration & login portal, client work/payment dashboard, and admin management console.
+A complete **9-page** web development agency website & portal with role-guarded authentication, salted SHA-256 password hashing, strict form validation, and 18% GST financial reconciliation.
 
-## Included Files
-- `index.html` — Complete semantic markup for Public Landing Page, Auth Portal, Client Dashboard, Admin Console, and interactive modals.
-- `styles.css` — Responsive design system (desktop & mobile) with print-ready payment receipts.
-- `app.js` — Client/Admin authentication, registration with validation, 5-stage milestone tracking, real-time revision threads, demo UPI/Card checkout, and `localStorage` persistence.
+## Folder & Page Structure
+```text
+craftgrid-multipage/
+├── index.html               # Home / Overview
+├── services.html            # Detailed Services & 5-Stage SLA Matrix
+├── portfolio.html           # Filterable Case Studies
+├── pricing.html             # ₹ INR Packages + Interactive 18% GST Quote Calculator
+├── contact.html             # Validated Project Inquiry Form (syncs to Admin Leads)
+├── login.html               # Role-aware Login Page with lockout protection
+├── register.html            # Verified Registration (Indian mobile, GSTIN, password strength)
+├── client-dashboard.html    # Auth-guarded Client Portal (Projects, Inputs, GST Invoices, UPI/Card Checkout)
+├── admin-dashboard.html     # Auth-guarded Admin Console (Work Manager, GST Billing, Clients, Leads, Audit Log)
+├── css/styles.css           # Shared responsive stylesheet & print-ready GST receipts
+└── js/
+    ├── store.js             # Pure-JS SHA-256, 18% GST math, INR words converter, reconciliation & storage
+    ├── auth.js              # Session tokens, expiry, route guards & shared Navbar/Footer
+    ├── public.js            # Portfolio filter, GST calculator, Contact form validation
+    ├── client.js            # Client dashboard logic
+    └── admin.js             # Admin console logic
+```
 
 ## How to Run
 1. Extract the ZIP archive.
-2. Double-click `index.html` to open directly in Chrome, Edge, Safari, or Firefox (no build step or local server required), or open the folder in **VS Code** and run with **Live Server**.
+2. Open the `craftgrid-multipage/` folder in **VS Code** and launch `index.html` with **Live Server** — or open `index.html` directly in Chrome, Edge, or Safari (works offline via `file://` as well as on Netlify / Vercel / GitHub Pages).
 
-## Demo Login Credentials
+## Demo Credentials & Admin Invite Code
 | Role | Email | Password |
 | :--- | :--- | :--- |
-| **Client** | `arjun@vermatech.in` | `client123` |
-| **Admin** | `admin@craftgrid.in` | `admin123` |
+| **Client** | `arjun@vermatech.in` | `Client@123` |
+| **Client 2** | `meera@spiceroute.in` | `Client@123` |
+| **Admin** | `admin@craftgrid.in` | `Admin@123` |
 
-*(You can also click **Demo Client Login** or **Demo Admin Login** on the login screen, or register a brand-new client account via **Register**.)*
-
-## Key Workflows to Test
-1. **Register a New Client:** Click **Register** on the top navbar, create an account, and submit a new project brief.
-2. **Switch to Admin Console:** Log out and sign in as Admin to see the newly registered client in **Registered Clients**, update their project's stage/progress slider/developer note in **Project & Work Manager**, or raise a new invoice under **Billing & Payments**.
-3. **Pay Invoice as Client:** Log back in as the client, view the updated milestone tracker and developer reply, complete the demo **UPI / Card** payment, and print/save the receipt.
+* **Agency Admin Registration Invite Code:** `CRAFTGRID-ADMIN-2026`
+* **Test Route Guards:** Try opening `client-dashboard.html` or `admin-dashboard.html` while logged out — it automatically redirects to `login.html?reason=auth_required&next=...`.

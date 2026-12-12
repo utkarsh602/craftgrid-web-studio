@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Console — CraftGrid Web Studio</title>
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+  <div class="dashboard-shell">
+    <aside class="sidebar sidebar-admin">
+      <div class="sidebar-brand"><span class="brand-text">CraftGrid <span>Admin</span></span></div>
+      <div class="user-badge-box" id="admin-sidebar-user"></div>
+      <nav class="sidebar-nav">
+        <button type="button" class="side-link active" data-admin-tab="work" onclick="AdminApp.switchTab('work')">Project &amp; Work Manager</button>
+        <button type="button" class="side-link" data-admin-tab="billing" onclick="AdminApp.switchTab('billing')">GST Billing &amp; Payments</button>
+        <button type="button" class="side-link" data-admin-tab="clients" onclick="AdminApp.switchTab('clients')">Registered Clients</button>
+        <button type="button" class="side-link" data-admin-tab="leads" onclick="AdminApp.switchTab('leads')">Public Leads Inbox</button>
+        <button type="button" class="side-link" data-admin-tab="audit" onclick="AdminApp.switchTab('audit')">Security Audit Log</button>
+      </nav>
+      <div class="sidebar-footer">
+        <button type="button" class="btn btn-primary full-width" onclick="AdminApp.openCreateInvoiceModal()">+ Raise GST Invoice</button>
+        <a href="index.html" class="btn btn-ghost-light full-width">Public Website</a>
+        <button type="button" class="btn btn-ghost-light full-width" onclick="AdminApp.resetDemoData()">Reset Demo Data</button>
+        <button type="button" class="btn btn-danger-soft full-width" onclick="CraftAuth.logout()">Logout</button>
+      </div>
+    </aside>
+
+    <main class="dash-main">
+      <header class="dash-topbar">
+        <div>
+          <h1 id="admin-page-title">Admin Console — Project &amp; Work Manager</h1>
+          <p class="muted" id="admin-page-subtitle">Adjust stages, progress percentages, staging URLs, and developer notes.</p>
+        </div>
+        <div class="dash-top-actions">
+          <button type="button" class="btn btn-primary" onclick="AdminApp.openCreateInvoiceModal()">+ Raise GST Invoice</button>
+          <button type="button" class="btn btn-outline" onclick="CraftAuth.logout()">Logout</button>
+        </div>
+      </header>
+
+      <section class="kpi-grid" id="admin-kpis"></section>
+
+      <section id="admin-tab-work">
+        <div class="admin-work-layout">
+          <div class="card">
+            <div class="card-header-row"><h3>All Client Projects</h3></div>
+            <input type="text" id="admin-project-search" class="search-input" placeholder="Search project ID, title, or client..." oninput="AdminApp.renderWorkManager()" />
+            <div id="admin-projects-sidebar" class="admin-project-items"></div>
+          </div>
+          <div class="card" id="admin-project-editor"></div>
+        </div>
+      </section>
+
+      <section id="admin-tab-billing" class="hidden">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>GST Invoices &amp; Receivables</h3>
+              <p class="muted small">Sequential numbering (CG/2026-27/NNN) with exact 18% GST calculation.</p>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="AdminApp.openCreateInvoiceModal()">+ New GST Invoice</button>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Invoice #</th>
+                  <th>Client</th>
+                  <th>Project &amp; Description</th>
+                  <th>Base</th>
+                  <th>GST (18%)</th>
+                  <th>Total</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-invoices-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin-tab-clients" class="hidden">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>Registered Clients Directory</h3>
+              <p class="muted small">Verified client accounts with GSTIN, phone, project count, and total paid.</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Client Name</th>
+                  <th>Company &amp; GSTIN</th>
+                  <th>Email</th>
+                  <th>Phone</th>
+                  <th>Joined</th>
+                  <th>Projects</th>
+                  <th>Total Paid</th>
+                </tr>
+              </thead>
+              <tbody id="admin-clients-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin-tab-leads" class="hidden">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>Public Website Leads Inbox</h3>
+              <p class="muted small">Validated inquiries submitted from contact.html and pricing.html.</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Lead Details</th>
+                  <th>Package</th>
+                  <th>Project Brief</th>
+                  <th>Date</th>
+                  <th>Status</th>
+                  <th>Update</th>
+                </tr>
+              </thead>
+              <tbody id="admin-leads-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="admin-tab-audit" class="hidden">
+        <div class="card">
+          <div class="card-header-row">
+            <div>
+              <h3>Security &amp; Activity Audit Log</h3>
+              <p class="muted small">Timestamped IST trail of authentication events, project updates, and invoice settlements.</p>
+            </div>
+          </div>
+          <div class="table-responsive">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Timestamp (IST)</th>
+                  <th>Actor</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="admin-audit-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Create GST Invoice -->
+  <div id="modal-create-invoice" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Raise New GST Invoice (SAC 998314)</h3>
+        <button type="button" class="icon-close" onclick="AdminApp.closeModal('modal-create-invoice')">&times;</button>
+      </div>
+      <form id="create-invoice-form">
+        <div class="form-group">
+          <label for="ci-project">Select Project *</label>
+          <select id="ci-project" required></select>
+        </div>
+        <div class="form-group">
+          <label for="ci-desc">Milestone / Description *</label>
+          <input type="text" id="ci-desc" required placeholder="e.g., Milestone 2 — QA Sign-Off & Deployment" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="ci-amount">Taxable Base Amount (₹ INR) *</label>
+            <input type="number" id="ci-amount" required min="500" step="500" value="25000" />
+          </div>
+          <div class="form-group">
+            <label for="ci-due">Due Date *</label>
+            <input type="date" id="ci-due" required />
+          </div>
+        </div>
+        <div class="alert-info" id="ci-gst-preview"></div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-outline" onclick="AdminApp.closeModal('modal-create-invoice')">Cancel</button>
+          <button type="submit" class="btn btn-primary">Generate GST Invoice</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Printable Receipt -->
+  <div id="modal-receipt" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>GST Tax Invoice &amp; Payment Receipt</h3>
+        <button type="button" class="icon-close" onclick="AdminApp.closeModal('modal-receipt')">&times;</button>
+      </div>
+      <div id="receipt-content" class="receipt-box"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" onclick="AdminApp.closeModal('modal-receipt')">Close</button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">Print / Save PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/store.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
